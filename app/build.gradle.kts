@@ -15,23 +15,19 @@ android {
         versionName = "1.0"
     }
 
-    // A fixed signing key, so every new build installs over the old one
-    // and keeps your training log. Keep maddog.keystore with the project.
+    // The signing key is kept in GitHub secrets, never in the code.
     signingConfigs {
         create("maddog") {
-            storeFile = file("maddog.keystore")
-            storePassword = "maddog16"
+            storeFile = file(System.getenv("KEYSTORE_PATH") ?: "maddog.keystore")
+            storePassword = System.getenv("KEYSTORE_PASSWORD") ?: ""
             keyAlias = "maddog"
-            keyPassword = "maddog16"
+            keyPassword = System.getenv("KEYSTORE_PASSWORD") ?: ""
         }
     }
 
     buildTypes {
         release {
             isMinifyEnabled = false
-            signingConfig = signingConfigs.getByName("maddog")
-        }
-        debug {
             signingConfig = signingConfigs.getByName("maddog")
         }
     }
